@@ -1,0 +1,27 @@
+Comment,Designator,Footprint,Quantity,LCSC Part Number
+"74HCT245D,653","U1,U2",SOIC-20-300mil,2,C5979
+100nF 50V X7R +-10%,"C1,C2,C6,C7,C8,C9,C11,C12,C13,C14,C15,C17,C18",0805,13,C49678
+10nF 50V X7R +-10% MPU VLOGIC CC0805KRX7R9BB103,C16,0805,1,C83170
+10uF 25V X5R +-10%,"C3,C5,C19",0805,3,C15850
+1uF 25V X7R +-10% BH1750 DVI CL21B105KAFNFNE Samsung,CDVI,0805,1,C1712
+2.2nF +-5% 50V X7R MPU CPOUT CL21B222JBANNNC Samsung,C10,0805,1,C307541
+10k 1%,"R5,RPD",0805,2,C17414
+10k +-1% 0603WAF1002T5E SD SPI pullup + EN base + GCLK pulldown,"R6,R7,R8,R9,R10,R11,R14",0603,7,C25804
+470R +-1% 0805W8F4700T5E buzzer base,RB,0805,1,C17710
+1k 1%,"R2,RDVI",0805,2,C17513
+4.7k +-1% 0805W8F4701T5E I2C pullup + OE_OUT/OE_N pullup + SHT30 nRESET series (>=2k per Sensirion current manual),"R1,R3,R4,R13,R15",0805,5,C17673
+5.1k +-1% 0805W8F5101T5E USB CC,"RCC1,RCC2",0805,2,C27834
+100k +-1% 0805W8F1003T5E,"RG,RGT,RGU,R12",0805,4,C149504
+KT-0805R LED Red anode east,D1,0805,1,C2295
+SMAJ5.0A TVS 5VWM clamp9.2V cathode east,D4,SMA,1,C83329
+BSMD1812L-600-12V BHFUSE PPTC 6A hold 12V R1max12mohm conservative (hold=1h test not long-term guarantee; 70C derate 3.7A; 85C NOT guaranteed 3.2A; hot sustained load must measure),F1,1812,1,C2844466
+AO3401A,"Q1,Q2,Q4,Q5,Q6,Q7",SOT-23,6,C15127
+MMBT3904 pin1=B pin2=E pin3=C mainstream ONLY (UTC B/E-swapped variant DO NOT USE),"Q3,Q8",SOT-23,2,C20526
+1N4148W,D2,SOD-123,1,C81598
+MLT-8530 passive buzzer,BZ1,SMD-8530,1,C94599
+BH1750FVI-TR,U3,WSOF-6,1,C78960
+SHT30-DIS-B2.5KS,U4,DFN-8-EP-2.5x2.5,1,C77361
+BMP280,U5,LGA-8-2x2.5,1,C83291
+MPU-6050,U6,QFN-24-EP-4x4,1,C24112
+"SD-002 SOFNG std SD socket V7.3 Grok coords X0=west locating hole+11.50 Y0=hole centre pins Y0+1.30 X offsets -12.25/-11.05/-9.75/-8.05/-5.625/-3.125/-0.625/+1.875/+4.375/+6.875/+9.375 order WP,CD,8,7,6,5,4,3,2,1,9 pad centres Y0+1.30 h1.0 DAT2 h0.56 shell GND x4 W X0-13.55/E tab centre90.95 w0.6 edge-margin0.50 N Y0-0.65 h2.40 S Y0-22.95 h2.80 locating NPTH W dia1.2/E dia1.7 pour keepout hole+0.5 card label UP contacts DOWN (DFM overlay C116683 CPL origin/rotation final)",J5,SD-SMD,1,C116683
+TYPE-C 6P power only RATED 3A MAX (USB-only supply: limit current <=3A / limit brightness; 3.2A full-load test on screw terminal ONLY),J6,USB-C-6P-SMD,1,C668623
