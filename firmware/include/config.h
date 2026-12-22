@@ -39,4 +39,11 @@
 #define WIFI_SSID_DEFAULT ""
 #define WIFI_PASS_DEFAULT ""
 #define OTA_HOSTNAME "p186-panel"
-#define FW_VERSION "v1-ota-base"
+#define FW_VERSION "2.0.0"
+#define FW_VERSION_CODE 200        // manifest version_code must exceed this to update
+// Pull-OTA manifest on the public repo's latest GitHub Release.
+// Release assets: manifest.json + firmware.bin (see tools/make_manifest.py).
+#define OTA_MANIFEST_URL \
+  "https://github.com/sunxuadmin/esp32-p186-led/releases/latest/download/manifest.json"
+#define OTA_CHECK_FIRST_MS  (5UL * 60UL * 1000UL)        // first check 5 min after boot
+#define OTA_CHECK_PERIOD_MS (6UL * 60UL * 60UL * 1000UL)  // then every 6 h

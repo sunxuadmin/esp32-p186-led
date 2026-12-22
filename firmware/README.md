@@ -16,6 +16,7 @@ PlatformIO + Arduino framework，ESP32-S3 N16R8，V7.3 转接板。
 
 ## 编译状态
 2026-12-20 已真编译通过（PlatformIO，RAM 16.4% / Flash 34.0%）；蜂鸣器 ledc 已改新 API。编译通过不等于能点亮，初始化/上传协议仍待校准。
+2026-12-23 v2.0.0（远程管理+拉取 OTA）真编译通过（RAM 16.5% / Flash 40.0%，含 CA 证书包）；编码器 v2 PC 测试仍全过。未上板验证。
 
 ## 编译烧录
 1. 装 PlatformIO（VS Code 插件或 `pip install platformio`）。
@@ -30,6 +31,20 @@ PlatformIO + Arduino framework，ESP32-S3 N16R8，V7.3 转接板。
 - 内容热更新（不重启）：HTTP `POST /frame`（172×86×3 RGB888 原始帧）、
   `POST /fill?r=&g=&b=`、`GET /test?m=row`、`GET /brightness?v=`。
   WiFi 凭据：串口 `wifi <ssid> <pass>` 存 NVS 后重启。
+
+## 远程管理（v2.0.0，仅局域网，勿暴露公网）
+- 令牌：首启自动生成存 NVS，串口打印（`token` 查看、`token <new>` 更换）；
+  同时是 ArduinoOTA 密码。不进代码、不进仓库。
+- `GET /status` 版本/分区/IP/运行时长/帧率（JSON）；`p186-panel.local` mDNS。
+- `POST /restart`、`POST /check-update`、`POST /update` 均需请求头
+  `X-Token: <令牌>`，无令牌 403 且不写任何字节。
+  例：`curl -H "X-Token: <令牌>" -F firmware=@firmware.bin http://p186-panel.local/update`
+- 拉取 OTA：开机 5 分钟后、之后每 6 小时查公开库最新 GitHub Release 的
+  `manifest.json`（version_code/url/sha256）；TLS 用内置 CA 包验证，
+  SHA256 不符中止且不切分区。发版：改 config.h 版本号 →
+  `python3 tools/make_manifest.py .pio/build/esp32-s3-n16r8/firmware.bin <版本> <version_code>`
+  → 建 Release v<版本>，资产 firmware.bin + manifest.json。
+- 跨外网（MQTT/VPN）为第三步，等 VM101 运维栈部署后再加。
 
 ## 点亮测试顺序（限流 1A，端子电压 4.95–5.00V）
 1. 不接面板电源，只接 ESP32 USB：串口应打印 ready，`status` 看 fps。
